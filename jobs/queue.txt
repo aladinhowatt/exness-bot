@@ -2,3 +2,8 @@
 d1_monthly|venv/bin/python exness_cross_ladder.py --d1-ema 50 --monthly
 d1_walk_2025_01|venv/bin/python exness_cross_ladder.py --d1-ema 50 --walk "2025-01-02 00:00"
 d1_walk_2026_10|venv/bin/python exness_cross_ladder.py --d1-ema 50 --walk "2026-10-01 00:00"
+rr2_sl10_d1|venv/bin/python exness_cross_ladder.py --d1-ema 50 --sl 10 --tp 20 --monthly
+rr2_sl15_d1|venv/bin/python exness_cross_ladder.py --d1-ema 50 --sl 15 --tp 30 --monthly
+rr2_sl10_nofilter|venv/bin/python exness_cross_ladder.py --sl 10 --tp 20
+rr2_walk_2025_01|venv/bin/python exness_cross_ladder.py --d1-ema 50 --sl 10 --tp 20 --walk "2025-01-02 00:00"
+rr2_walk_2026_10|venv/bin/python exness_cross_ladder.py --d1-ema 50 --sl 10 --tp 20 --walk "2026-10-01 00:00"
