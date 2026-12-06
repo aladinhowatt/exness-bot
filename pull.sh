@@ -2,7 +2,7 @@
 # อัปเดตโค้ดจาก GitHub — ไฟล์ config / สถานะบอท / ข้อมูลกราฟ ไม่ถูกแตะ (อยู่ใน .gitignore)
 cd /root/bot || exit 1
 before=$(git rev-parse HEAD)
-if ! git pull --ff-only -q; then
+if ! git pull --rebase -q; then
   echo "อัปเดตไม่สำเร็จ — ส่งข้อความด้านบนให้ Claude ดู"
   exit 1
 fi
