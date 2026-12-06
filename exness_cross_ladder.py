@@ -19,6 +19,7 @@
     venv/bin/python exness_cross_ladder.py --tf M5          # ไล่ SL/TP ละเอียดขึ้น (ข้อมูล 2 ปี)
     venv/bin/python exness_cross_ladder.py --instrument BTCUSD --sl 10 --tp 30
     venv/bin/python exness_cross_ladder.py --refresh --list-days 14   # ข้อมูลล่าสุด + รายการทุกไม้ 14 วัน
+    venv/bin/python exness_cross_ladder.py --d1-ema 50 --monthly      # รับเฉพาะจุดตัดที่ตามเทรน D1
 """
 
 import argparse
@@ -168,6 +169,9 @@ def main():
     ap.add_argument("--signal-tf", default="H1", choices=["H1", "H4", "D1"])
     ap.add_argument("--tf", choices=list(TF_MIN), help="TF ที่ใช้ไล่ดูว่าชน SL หรือ TP ก่อน (ไม่ใส่ = M15)")
     ap.add_argument("--ema", type=int, default=50)
+    ap.add_argument("--d1-ema", type=int, default=0,
+                    help="ตัวกรองเทรนใหญ่: เข้าเฉพาะทิศเดียวกับ D1 (ราคาปิด D1 เหนือ EMA นี้ = Buy เท่านั้น, "
+                         "ใต้ = Sell เท่านั้น) เช่น --d1-ema 50 | 0 = ไม่กรอง")
     ap.add_argument("--sl", type=float, default=10.0, help="ขาดทุนไม้แรก (USD ที่ 0.01 lot)")
     ap.add_argument("--tp", type=float, default=30.0, help="กำไรไม้แรก (USD ที่ 0.01 lot)")
     ap.add_argument("--steps", type=int, default=3)
@@ -215,6 +219,21 @@ def main():
                 cross[b[0]] = 1
             elif c[i - 1] >= ema[i - 1] and c[i] < ema[i]:
                 cross[b[0]] = -1
+    if a.d1_ema:                                 # กรองจุดตัดให้ตามทิศเทรน D1 (ใช้แท่ง D1 ที่ปิดแล้วเท่านั้น)
+        try:
+            d1 = bot.closed_only(bt.load_or_fetch(holder, "D1", 1440, max(days + 200, 2100), a.refresh), 1440)
+        except bot.ExnessError as e:
+            sys.exit(f"ดึง D1 ไม่ได้: {e}")
+        d1c = [b[4] for b in d1]
+        d1e = bot.ema_series(d1c, a.d1_ema)
+        d1t = [b[0] for b in d1]
+        before = sum(1 for v in cross.values() if v)
+        for t in list(cross):
+            k = bisect.bisect_right(d1t, t + timedelta(minutes=sig_min) - timedelta(days=1)) - 1
+            trend = 0 if k < 0 or d1e[k] is None else (1 if d1c[k] > d1e[k] else -1 if d1c[k] < d1e[k] else 0)
+            if cross[t] != trend:
+                del cross[t]
+        print(f"ตัวกรอง D1 EMA{a.d1_ema}: เหลือจุดตัดที่ตามเทรนใหญ่ {len(cross)} จาก {before} จุด")
     sig = [b for b in sig if b[0] >= sub[0][0]]
     times = [b[0] for b in sub]
 
@@ -240,6 +259,8 @@ def main():
 
     print(f"\n{a.instrument} | {sig[0][0]:%Y-%m-%d} → {sig[-1][0]:%Y-%m-%d} | สัญญาณ {a.signal_tf} EMA{a.ema} "
           f"| ไล่ SL/TP ด้วย {tf}")
+    if a.d1_ema:
+        print(f"⚑ กรองด้วยเทรน D1 EMA{a.d1_ema}: D1 เหนือเส้น → รับเฉพาะตัดขึ้น Buy | ใต้เส้น → รับเฉพาะตัดลง Sell")
     print(f"ไม้แรก 0.01 lot: SL ${a.sl:g} (ราคา {sl_d:,.4g}) / TP ${a.tp:g} (ราคา {tp_d:,.4g}) | RR {rr:g}:1 "
           f"| จุดเท่าทุนต่อไม้ {100 / (1 + rr):.1f}%")
     print(f"ทุน ${seed * seeds:g} = {seeds} รอบ x ${seed:g} | ต้องชนะติด {steps} ไม้")
