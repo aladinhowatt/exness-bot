@@ -1,0 +1,10 @@
+venv/
+*.env
+*.csv
+*.json
+*.bak
+*.new
+*.tmp
+*.log
+*.png
+__pycache__/
