@@ -17,7 +17,6 @@ exness-ladder-btc: active
 รวม 2 ไม้ | ชนะ 0 | กำไร/ขาดทุนสุทธิ -20.08 USD
 
 ===== ทอง สองทาง (DRY) =====
-[2026-12-08 19:20:06] HTTP 429 (access-point) — รอ 2 วินาทีแล้วลองใหม่
 แผน: XAUUSD both seed 30 x10 steps 3 RR 2 Ichimoku 9/26/52 + EMA50
 ไฟล์: /root/bot/ladder_state_XAUUSD_both_30_dry.json
 สถานะ: active | ขั้น 2/3 | ก้อนที่ใช้ 10/10 | เงินในบันได $89.93 | เงินนอกบันได $-1.26 | เริ่มรอบ 21/11 03:23
@@ -41,7 +40,6 @@ exness-ladder-btc: active
 รวม 13 ไม้ | ชนะ 4 | กำไร/ขาดทุนสุทธิ -211.33 USD
 
 ===== ทอง Buy อย่างเดียว (DRY) =====
-[2026-12-08 19:20:12] HTTP 429 (access-point) — รอ 2 วินาทีแล้วลองใหม่
 แผน: XAUUSD buy seed 30 x10 steps 3 RR 2 Ichimoku 9/26/52 + EMA50
 ไฟล์: /root/bot/ladder_state_XAUUSD_buy_30_dry.json
 สถานะ: active | ขั้น 1/3 | ก้อนที่ใช้ 0/10 | เงินในบันได $0.00 | เงินนอกบันได $300.00 | เริ่มรอบ 21/11 03:21
