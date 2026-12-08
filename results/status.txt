@@ -5,9 +5,19 @@ exness-ladder-xau2: active
 exness-ladder-btc: active
 
 ===== BTC สองทาง (DRY) =====
-เชื่อมต่อไม่ได้: GET /v1/trading/access-point → HTTP 401: {"code":1001,"error_message":"AUTH_INVALID_SIGNATURE","description":"timestamp outside allowed window"}
+แผน: BTCUSD both seed 10 x10 steps 3 RR 2 Ichimoku 9/26/52 + EMA50
+ไฟล์: /root/bot/ladder_state_BTCUSD_both_10_dry.json
+สถานะ: active | ขั้น 1/3 | ก้อนที่ใช้ 3/10 | เงินในบันได $10.00 | เงินนอกบันได $69.92 | เริ่มรอบ 05/12 23:24
+ไม้เปิด: SELL 0.01 lot @ 47,440.60 SL 48,440.60 TP 45,440.60 (เปิด 08/12 07:02)
+
+เปิด         ปิด           ก้อน ขั้น   ทิศ   lot      ผล      USD
+06/12 07:00  06/12 10:10      1    1  SELL  0.01      SL   -10.04
+07/12 07:01  07/12 09:06      2    1  SELL  0.01      SL   -10.04
+
+รวม 2 ไม้ | ชนะ 0 | กำไร/ขาดทุนสุทธิ -20.08 USD
 
 ===== ทอง สองทาง (DRY) =====
+[2026-12-08 17:10:06] HTTP 429 (access-point) — รอ 2 วินาทีแล้วลองใหม่
 แผน: XAUUSD both seed 30 x10 steps 3 RR 2 Ichimoku 9/26/52 + EMA50
 ไฟล์: /root/bot/ladder_state_XAUUSD_both_30_dry.json
 สถานะ: active | ขั้น 2/3 | ก้อนที่ใช้ 10/10 | เงินในบันได $89.93 | เงินนอกบันได $-1.26 | เริ่มรอบ 21/11 03:23
@@ -31,6 +41,7 @@ exness-ladder-btc: active
 รวม 13 ไม้ | ชนะ 4 | กำไร/ขาดทุนสุทธิ -211.33 USD
 
 ===== ทอง Buy อย่างเดียว (DRY) =====
+[2026-12-08 17:10:11] HTTP 429 (access-point) — รอ 2 วินาทีแล้วลองใหม่
 แผน: XAUUSD buy seed 30 x10 steps 3 RR 2 Ichimoku 9/26/52 + EMA50
 ไฟล์: /root/bot/ladder_state_XAUUSD_buy_30_dry.json
 สถานะ: active | ขั้น 1/3 | ก้อนที่ใช้ 0/10 | เงินในบันได $0.00 | เงินนอกบันได $300.00 | เริ่มรอบ 21/11 03:21
@@ -63,6 +74,6 @@ exness-ladder-btc: active
 [2026-12-08 00:02:06] [DRY RUN] เปิด SELL 0.01 lot ~47,440.60 | SL 48,440.60 | TP 45,440.60 | เสี่ยง $10 → เป้า $30 | ขั้น 1/3, ก้อนที่ 3/10
 
 ===== บอท BTC ตัวจริง =====
-[2026-12-08 04:42:07] ทำงานปกติ | equity 417.12 | โพซิชัน: SELL
 [2026-12-08 10:42:18] ทำงานปกติ | equity 413.8 | โพซิชัน: SELL
 [2026-12-08 11:42:19] HTTP 429 (candles) — รอ 2 วินาทีแล้วลองใหม่
+[2026-12-08 16:42:30] ทำงานปกติ | equity 424.14 | โพซิชัน: SELL
