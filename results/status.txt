@@ -23,6 +23,8 @@ exness-ladder-btc: active
 รวม 8 ไม้ | ชนะ 3 | กำไร/ขาดทุนสุทธิ +29.52 USD
 
 ===== ทอง สองทาง (DRY) =====
+[2026-12-16 13:40:08] HTTP 429 (access-point) — รอ 2 วินาทีแล้วลองใหม่
+[2026-12-16 13:40:10] HTTP 429 (access-point) — รอ 4 วินาทีแล้วลองใหม่
 แผน: XAUUSD both seed 30 x10 steps 3 RR 2 Ichimoku 9/26/52 + EMA50
 ไฟล์: /root/bot/ladder_state_XAUUSD_both_30_dry.json
 สถานะ: exhausted | ขั้น 1/3 | ก้อนที่ใช้ 10/10 | เงินในบันได $0.00 | เงินนอกบันได $-1.54 | เริ่มรอบ 21/11 03:23
@@ -46,8 +48,7 @@ exness-ladder-btc: active
 รวม 14 ไม้ | ชนะ 4 | กำไร/ขาดทุนสุทธิ -301.54 USD
 
 ===== ทอง Buy อย่างเดียว (DRY) =====
-[2026-12-16 12:35:10] HTTP 429 (access-point) — รอ 2 วินาทีแล้วลองใหม่
-[2026-12-16 12:35:12] HTTP 429 (access-point) — รอ 4 วินาทีแล้วลองใหม่
+[2026-12-16 13:40:17] HTTP 429 (access-point) — รอ 2 วินาทีแล้วลองใหม่
 แผน: XAUUSD buy seed 30 x10 steps 3 RR 2 Ichimoku 9/26/52 + EMA50
 ไฟล์: /root/bot/ladder_state_XAUUSD_buy_30_dry.json
 สถานะ: active | ขั้น 1/3 | ก้อนที่ใช้ 0/10 | เงินในบันได $0.00 | เงินนอกบันได $300.00 | เริ่มรอบ 21/11 03:21
@@ -68,6 +69,6 @@ exness-ladder-btc: active
 [2026-12-16 00:00:43] [DRY RUN] เปิด SELL 0.09 lot ~44,222.05 | SL 45,222.05 | TP 42,222.05 | เสี่ยง $90 → เป้า $270 | ขั้น 3/3, ก้อนที่ 6/10
 
 ===== บอท BTC ตัวจริง =====
-[2026-12-16 00:02:39] ถือ SELL อยู่แล้ว — ไม่ต้องทำอะไร
 [2026-12-16 04:47:47] ทำงานปกติ | equity 439.27 | โพซิชัน: SELL
 [2026-12-16 10:47:57] ทำงานปกติ | equity 451.84 | โพซิชัน: SELL
+[2026-12-16 13:28:07] API ผิดพลาด: GET /v1/market-data/accounts/28000165709/candles → HTTP 401: {"code":1001,"error_message":"AUTH_INVALID_SIGNATURE","description":"Rebuild the signature payload. Check method, signed path, body hash, timestamp, key format, and base64url encoding."}
