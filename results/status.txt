@@ -67,6 +67,6 @@ exness-ladder-btc: active
 [2026-12-22 00:00:27] [DRY RUN] เปิด SELL 0.03 lot ~44,976.36 | SL 45,976.36 | TP 42,976.36 | เสี่ยง $30 → เป้า $90 | ขั้น 2/3, ก้อนที่ 9/10
 
 ===== บอท BTC ตัวจริง =====
-[2026-12-22 04:53:14] ทำงานปกติ | equity 432.24 | โพซิชัน: SELL
-[2026-12-22 10:53:24] ทำงานปกติ | equity 432.34 | โพซิชัน: SELL
-[2026-12-22 16:53:35] ทำงานปกติ | equity 434.82 | โพซิชัน: SELL
+[2026-12-22 19:09:40] API ผิดพลาด: GET /v1/market-data/accounts/28000165709/candles → HTTP 503: <html><body><h1>503 Service Unavailable</h1>
+No server is available to handle this request.
+</body></html>
