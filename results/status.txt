@@ -5,57 +5,67 @@ exness-ladder-xau2: active
 exness-ladder-btc: active
 
 ===== BTC สองทาง (DRY) =====
-แผน: BTCUSD both seed 10 x10 steps 3 RR 2 Ichimoku 9/26/52 + EMA50
-ไฟล์: /root/bot/ladder_state_BTCUSD_both_10_dry.json
-สถานะ: active | ขั้น 2/3 | ก้อนที่ใช้ 9/10 | เงินในบันได $29.96 | เงินนอกบันได $9.08 | เริ่มรอบ 05/12 23:24
-ไม้เปิด: SELL 0.03 lot @ 44,976.36 SL 45,976.36 TP 42,976.36 (เปิด 22/12 07:00)
-
-เปิด         ปิด           ก้อน ขั้น   ทิศ   lot      ผล      USD
-06/12 07:00  06/12 10:10      1    1  SELL  0.01      SL   -10.04
-07/12 07:01  07/12 09:06      2    1  SELL  0.01      SL   -10.04
-08/12 07:02  09/12 14:11      3    1  SELL  0.01      SL   -10.04
-10/12 07:02  10/12 15:18      4    1  SELL  0.01      TP   +19.96
-11/12 07:03  12/12 20:39      4    2  SELL  0.03      SL   -30.12
-13/12 07:04  13/12 12:05      5    1  SELL  0.01      SL   -10.04
-14/12 07:00  15/12 05:49      6    1  SELL  0.01      TP   +19.96
-15/12 07:04  15/12 13:45      6    2  SELL  0.03      TP   +59.88
-16/12 07:00  17/12 08:49      6    3  SELL  0.09      SL   -90.36
-18/12 07:00  18/12 23:32      7    1  SELL  0.01      SL   -10.04
-19/12 07:02  19/12 08:32      8    1  SELL  0.01      SL   -10.04
-20/12 07:04  21/12 18:35      9    1  SELL  0.01      TP   +19.96
-
-รวม 12 ไม้ | ชนะ 4 | กำไร/ขาดทุนสุทธิ -60.96 USD
+เชื่อมต่อไม่ได้: GET /v1/trading/access-point → HTTP 401: {"code":1001,"error_message":"AUTH_INVALID_SIGNATURE","description":"timestamp outside allowed window"}
 
 ===== ทอง สองทาง (DRY) =====
-แผน: XAUUSD both seed 30 x10 steps 3 RR 2 Ichimoku 9/26/52 + EMA50
-ไฟล์: /root/bot/ladder_state_XAUUSD_both_30_dry.json
-สถานะ: exhausted | ขั้น 1/3 | ก้อนที่ใช้ 10/10 | เงินในบันได $0.00 | เงินนอกบันได $-1.54 | เริ่มรอบ 21/11 03:23
-
-เปิด         ปิด           ก้อน ขั้น   ทิศ   lot      ผล      USD
-23/11 06:02  23/11 08:13      1    1  SELL  0.01      SL   -30.07
-24/11 07:03  24/11 07:54      2    1  SELL  0.01      SL   -30.07
-25/11 07:04  25/11 19:01      3    1  SELL  0.01      TP   +59.93
-26/11 07:01  26/11 09:47      3    2  SELL  0.03      SL   -90.21
-27/11 07:00  27/11 09:05      4    1  SELL  0.01      SL   -30.07
-30/11 06:03  30/11 06:33      5    1  SELL  0.01      SL   -30.07
-30/11 07:03  30/11 21:00      6    1  SELL  0.01      TP   +59.93
-01/12 07:00  01/12 15:06      6    2  SELL  0.03      SL   -90.21
-02/12 07:02  02/12 17:33      7    1  SELL  0.01      SL   -30.07
-03/12 07:04  03/12 09:59      8    1  SELL  0.01      SL   -30.07
-04/12 07:00  04/12 12:20      9    1  SELL  0.01      TP   +59.93
-07/12 06:04  07/12 06:59      9    2  SELL  0.03      SL   -90.21
-07/12 07:04  07/12 08:49     10    1  SELL  0.01      TP   +59.93
-08/12 07:00  09/12 22:16     10    2  SELL  0.03      SL   -90.21
-
-รวม 14 ไม้ | ชนะ 4 | กำไร/ขาดทุนสุทธิ -301.54 USD
+เชื่อมต่อไม่ได้: GET /v1/trading/access-point → HTTP 401: {"code":1001,"error_message":"AUTH_INVALID_SIGNATURE","description":"timestamp outside allowed window"}
 
 ===== ทอง Buy อย่างเดียว (DRY) =====
-[2026-12-22 00:45:09] HTTP 429 (access-point) — รอ 2 วินาทีแล้วลองใหม่
-[2026-12-22 00:45:11] HTTP 429 (access-point) — รอ 4 วินาทีแล้วลองใหม่
-แผน: XAUUSD buy seed 30 x10 steps 3 RR 2 Ichimoku 9/26/52 + EMA50
-ไฟล์: /root/bot/ladder_state_XAUUSD_buy_30_dry.json
-สถานะ: active | ขั้น 1/3 | ก้อนที่ใช้ 0/10 | เงินในบันได $0.00 | เงินนอกบันได $300.00 | เริ่มรอบ 21/11 03:21
-ยังไม่มีไม้ที่ปิดแล้ว
+Traceback (most recent call last):
+  File "/root/bot/venv/lib/python3.10/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+  File "/root/bot/venv/lib/python3.10/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+  File "/usr/lib/python3.10/socket.py", line 955, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/root/bot/venv/lib/python3.10/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+  File "/root/bot/venv/lib/python3.10/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/root/bot/venv/lib/python3.10/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "/root/bot/venv/lib/python3.10/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "/root/bot/venv/lib/python3.10/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+  File "/root/bot/venv/lib/python3.10/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='api.exness.com', port=443): Failed to resolve 'api.exness.com' ([Errno -3] Temporary failure in name resolution)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/root/bot/venv/lib/python3.10/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+  File "/root/bot/venv/lib/python3.10/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+  File "/root/bot/venv/lib/python3.10/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api.exness.com', port=443): Max retries exceeded with url: /v1/trading/access-point?account_id=28000165709 (Caused by NameResolutionError("HTTPSConnection(host='api.exness.com', port=443): Failed to resolve 'api.exness.com' ([Errno -3] Temporary failure in name resolution)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/bot/exness_ladder_bot.py", line 443, in <module>
+    main()
+  File "/root/bot/exness_ladder_bot.py", line 416, in main
+    cli.discover()
+  File "/root/bot/exness_api_bot.py", line 203, in discover
+    res = self.request("GET", "/v1/trading/access-point",
+  File "/root/bot/exness_api_bot.py", line 188, in request
+    r = self.session.request(method, url, data=body_bytes or None,
+  File "/root/bot/venv/lib/python3.10/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/root/bot/venv/lib/python3.10/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/root/bot/venv/lib/python3.10/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.exness.com', port=443): Max retries exceeded with url: /v1/trading/access-point?account_id=28000165709 (Caused by NameResolutionError("HTTPSConnection(host='api.exness.com', port=443): Failed to resolve 'api.exness.com' ([Errno -3] Temporary failure in name resolution)"))
 
 ===== เปิด/ปิดไม้ 7 วันล่าสุด =====
 [2026-12-15 06:45:14] [DRY RUN] ปิด SELL 0.03 lot ที่ 43,819.66 (TP) +59.88 USD → ชนะ ขึ้นขั้น 3/3 (เงินในบันได $89.84)
