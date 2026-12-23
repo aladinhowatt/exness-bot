@@ -28,7 +28,6 @@ exness-ladder-btc: active
 รวม 13 ไม้ | ชนะ 4 | กำไร/ขาดทุนสุทธิ -91.08 USD
 
 ===== ทอง สองทาง (DRY) =====
-[2026-12-23 11:40:17] ⚠ อ่านเงื่อนไข XAUUSD ไม่ได้ (GET /v1/configuration/accounts/28000165709/instruments/XAUUSD/conditions → HTTP 401: {"code":1001,"error_message":"AUTH_INVALID_SIGNATURE","description":"Rebuild the signature payload. Check method, signed path, body hash, timestamp, key format, and base64url encoding."}) — ใช้ค่า preset
 แผน: XAUUSD both seed 30 x10 steps 3 RR 2 Ichimoku 9/26/52 + EMA50
 ไฟล์: /root/bot/ladder_state_XAUUSD_both_30_dry.json
 สถานะ: exhausted | ขั้น 1/3 | ก้อนที่ใช้ 10/10 | เงินในบันได $0.00 | เงินนอกบันได $-1.54 | เริ่มรอบ 21/11 03:23
