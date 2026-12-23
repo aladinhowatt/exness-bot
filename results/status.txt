@@ -5,30 +5,9 @@ exness-ladder-xau2: active
 exness-ladder-btc: active
 
 ===== BTC สองทาง (DRY) =====
-แผน: BTCUSD both seed 10 x10 steps 3 RR 2 Ichimoku 9/26/52 + EMA50
-ไฟล์: /root/bot/ladder_state_BTCUSD_both_10_dry.json
-สถานะ: active | ขั้น 1/3 | ก้อนที่ใช้ 10/10 | เงินในบันได $10.00 | เงินนอกบันได $-1.08 | เริ่มรอบ 05/12 23:24
-ไม้เปิด: SELL 0.01 lot @ 47,947.15 SL 48,947.15 TP 45,947.15 (เปิด 23/12 07:04)
-
-เปิด         ปิด           ก้อน ขั้น   ทิศ   lot      ผล      USD
-06/12 07:00  06/12 10:10      1    1  SELL  0.01      SL   -10.04
-07/12 07:01  07/12 09:06      2    1  SELL  0.01      SL   -10.04
-08/12 07:02  09/12 14:11      3    1  SELL  0.01      SL   -10.04
-10/12 07:02  10/12 15:18      4    1  SELL  0.01      TP   +19.96
-11/12 07:03  12/12 20:39      4    2  SELL  0.03      SL   -30.12
-13/12 07:04  13/12 12:05      5    1  SELL  0.01      SL   -10.04
-14/12 07:00  15/12 05:49      6    1  SELL  0.01      TP   +19.96
-15/12 07:04  15/12 13:45      6    2  SELL  0.03      TP   +59.88
-16/12 07:00  17/12 08:49      6    3  SELL  0.09      SL   -90.36
-18/12 07:00  18/12 23:32      7    1  SELL  0.01      SL   -10.04
-19/12 07:02  19/12 08:32      8    1  SELL  0.01      SL   -10.04
-20/12 07:04  21/12 18:35      9    1  SELL  0.01      TP   +19.96
-22/12 07:00  23/12 03:34      9    2  SELL  0.03      SL   -30.12
-
-รวม 13 ไม้ | ชนะ 4 | กำไร/ขาดทุนสุทธิ -91.08 USD
+เชื่อมต่อไม่ได้: GET /v1/trading/access-point → HTTP 401: {"code":1001,"error_message":"AUTH_INVALID_SIGNATURE","description":"timestamp outside allowed window"}
 
 ===== ทอง สองทาง (DRY) =====
-[2026-12-23 17:05:14] ⚠ อ่านเงื่อนไข XAUUSD ไม่ได้ (GET /v1/configuration/accounts/28000165709/instruments/XAUUSD/conditions → HTTP 401: {"code":1001,"error_message":"AUTH_INVALID_SIGNATURE","description":"Rebuild the signature payload. Check method, signed path, body hash, timestamp, key format, and base64url encoding."}) — ใช้ค่า preset
 แผน: XAUUSD both seed 30 x10 steps 3 RR 2 Ichimoku 9/26/52 + EMA50
 ไฟล์: /root/bot/ladder_state_XAUUSD_both_30_dry.json
 สถานะ: exhausted | ขั้น 1/3 | ก้อนที่ใช้ 10/10 | เงินในบันได $0.00 | เงินนอกบันได $-1.54 | เริ่มรอบ 21/11 03:23
@@ -52,7 +31,7 @@ exness-ladder-btc: active
 รวม 14 ไม้ | ชนะ 4 | กำไร/ขาดทุนสุทธิ -301.54 USD
 
 ===== ทอง Buy อย่างเดียว (DRY) =====
-[2026-12-23 17:05:26] ⚠ อ่านเงื่อนไข XAUUSD ไม่ได้ (GET /v1/configuration/accounts/28000165709/instruments/XAUUSD/conditions → HTTP 401: {"code":1001,"error_message":"AUTH_INVALID_SIGNATURE","description":"Rebuild the signature payload. Check method, signed path, body hash, timestamp, key format, and base64url encoding."}) — ใช้ค่า preset
+[2026-12-23 18:10:20] ⚠ อ่านเงื่อนไข XAUUSD ไม่ได้ (GET /v1/configuration/accounts/28000165709/instruments/XAUUSD/conditions → HTTP 401: {"code":1001,"error_message":"AUTH_INVALID_SIGNATURE","description":"Rebuild the signature payload. Check method, signed path, body hash, timestamp, key format, and base64url encoding."}) — ใช้ค่า preset
 แผน: XAUUSD buy seed 30 x10 steps 3 RR 2 Ichimoku 9/26/52 + EMA50
 ไฟล์: /root/bot/ladder_state_XAUUSD_buy_30_dry.json
 สถานะ: active | ขั้น 1/3 | ก้อนที่ใช้ 0/10 | เงินในบันได $0.00 | เงินนอกบันได $300.00 | เริ่มรอบ 21/11 03:21
